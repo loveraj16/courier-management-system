@@ -21,96 +21,128 @@ $uid = $_SESSION['uid'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Place Order</title>
-    <style>
-        body {
-            background-image: url('../images/1920_1080.jpg');
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+   
 </head>
 
-<body>
-    <form action="courierMenu.php" method="POST" enctype="multipart/form-data">
-        <div style="overflow-x:auto;">
-            <table border="0px solid" style="margin: auto; font-weight:bold;border-spacing: 5px 15px;">
-                <th colspan="4" style="text-align: center;background-color:#00FF00; width: 140px; height: 50px;">Fill The Details Of Sender & Receiver</th>
-                <tr>
-                    <td colspan="4" style="text-align: center;">
-                        <hr>
-                    </td>
-                </tr>
-                <tr style="text-align: center;">
-                    <th colspan="2">SENDER</th>
-                    <th colspan="2">RECEIVER</th>
-                </tr>
-                <tr>
-                    <td colspan="4">
-                        <hr>
-                    </td>
-                </tr>
-                <tr>
-                    <th colspan="2"></th>
-                    <th colspan="2"></th>
-                </tr>
-                <tr>
-                    <td>Name:</td>
-                    <td><input type="text" name="sname" placeholder="Sender FullName" required></td>
 
-                    <td>Name:</td>
-                    <td><input type="text" name="rname" placeholder="Sender FullName" required></td>
-                </tr>
-                <tr>
-                    <td>Email:</td>
-                    <td><input type="text" name="semail" value="<?php echo $email; ?>" readonly></td>
+<body class="bg-gray-900 cover">
 
-                    <td>Email:</td>
-                    <td><input type="text" name="remail" placeholder="Receiver EmailId" required></td>
-                </tr>
-                <tr>
-                    <td>PhoneNo.:</td>
-                    <td><input type="number" name="sphone" placeholder="sender number" required></td>
 
-                    <td>PhoneNo.:</td>
-                    <td><input type="number" name="rphone" placeholder="receiver number" required></td>
-                </tr>
-                <tr>
-                    <td>Address:</td>
-                    <td><input type="textfield" name="saddress" placeholder="sender address" required></td>
+<div class="container mx-auto py-8">
+    <form action="courierMenu.php" method="POST" enctype="multipart/form-data" class="p-8 rounded-lg shadow-md">
+        <div class="container mx-auto py-8">
+            <table class="w-full text-center">
+                <thead class="text-gray-400 uppercase">
+                    <tr>
+                        <th colspan="4" class="bg-gray-700 py-4">Fill The Details Of Sender & Receiver</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="height: 20px;"></tr>
+                    <tr class="text-center text-gray-400 uppercase">
+                        <th colspan="2">SENDER</th>
+                        <th colspan="2">RECEIVER</th>
+                    </tr>
+                    <tr style="height: 20px;"></tr>
+                    <tr class="text-gray-400 uppercase">
+                        <td>Name:</td>
+                        <td><input type="text" name="sname" placeholder="Sender FullName" required
+                                class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                        <td>Name:</td>
+                        <td><input type="text" name="rname" placeholder="Receiver FullName" required
+                                class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                    </tr>
 
-                    <td>Address:</td>
-                    <td><input type="textfield" name="raddress" placeholder="receiver address" required></td>
-                </tr>
-                <tr>
-                    <td colspan="4">✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️✖️</td>
-                </tr>
-                <tr>
-                    <td>Weight:</td>
-                    <td><input type="number" name="wgt" placeholder="weights in kg" required></td>
 
-                    <td>Payment Id:</td>
-                    <td><input type="number" name="billno" placeholder="enter transition num" required></td>
-                </tr>
-                <tr>
-                    <!-- <td>Date:</td><td><input type="date" name="date"></td> -->
-                    <td>Date:</td>
-                    <td><input type="date" name="date" value="<?php echo date('Y-m-d'); ?>" readonly /></td>
-                    <td>Items Image:</td>
-                    <td><input type="file" name="simg" ></td>
-                </tr>
-                <tr>
-                    <td colspan="4" align="center"><input type="submit" name="submit" value="Place Order" style="background-color: orange; border-radius: 15px; width: 140px; height: 50px;cursor:pointer;"></td>
-                </tr>
-            </table>
-        </div>
+                    
+                        <tr class="text-gray-400 uppercase">
+                            <td>Email:</td>
+                            <td><input type="text" name="semail" value="<?php echo $email; ?>" readonly
+                            class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+
+                            <td>Email:</td>
+                            <td><input type="text" name="remail" placeholder="Receiver EmailId" required
+                             class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                        </tr>
+                        <tr class="text-gray-400 uppercase">
+                            <td>PhoneNo.:</td>
+                            <td><input type="number" name="sphone" placeholder="Sender number" required
+                            class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                            <td>PhoneNo.:</td>
+                            <td><input type="number" name="rphone" placeholder="Receiver number" required
+                             class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                        </tr>
+                        <tr class="text-gray-400 uppercase">
+                            <td>Address:</td>
+                            <td><input type="text" name="saddress" placeholder="Sender address" required
+                             class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+
+                            <td>Address:</td>
+                            <td><input type="text" name="raddress" placeholder="Receiver address" required
+                            class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                        </tr>
+                        <!-- <tr>
+                            <td colspan="4" class="py-2">
+                               
+                            </td>
+                        </tr> -->
+                        <tr class="text-gray-400 uppercase">
+                            <td>Weight:</td>
+                            <td><input type="number" name="wgt" placeholder="Weight in kg" required
+                     class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+
+                            <td>Payment Id:</td>
+                            <td><input type="number" name="billno" placeholder="Enter transaction number" required
+                           class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                        </tr>
+                        <tr class="text-gray-400 uppercase">
+                            <td>Date:</td>
+                            <td><input type="date" name="date" value="<?php echo date('Y-m-d'); ?>" readonly
+                            class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg"></td>
+                            <td>Items Image:</td>
+                            <td><input class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg" type="file" name="simg" class="w-full py-2 px-4 border border-gray-300 rounded-lg"></td>
+                        </tr>
+                        <tr class="text-gray-400 uppercase">
+                            <td>Delivery Option:</td>
+                            <td colspan="3">
+                                <select name="delivery_option" class="m-2 sm:w-full bg-gray-700 border border-gray-300 py-2 px-4 rounded-lg">
+                                    <option value="Standard">Standard Delivery</option>
+                                    <option value="Express">Express Delivery</option>
+                                    <option value="Same_Day">Same Day Delivery</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr class="text-gray-400 uppercase">
+                            <td colspan="4" class="py-4">
+                                <input type="submit" name="submit" value="Place Order"
+                                    class=" mt-10 bg-blue-500 text-white py-2 px-8 rounded-lg cursor-pointer">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
     </form>
+
+    <?php include('footer.php'); ?>
 </body>
+
 
 </html>
 
 <?php
 
-if (isset($_POST['submit'])) { //if we'll not give this,it'will submit from with zero values.
+
+
+
+
+if (isset($_POST['submit'])) { 
+
+    
 
     include('../dbconnection.php');
 
@@ -148,3 +180,4 @@ if (isset($_POST['submit'])) { //if we'll not give this,it'will submit from with
 }
 
 ?>
+
