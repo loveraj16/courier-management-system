@@ -9,7 +9,7 @@ if(isset($_SESSION['uid'])){
 ?>
 <?php include('header.php');
     include('../dbconnection.php');
-    $idd = $_GET['sidd'];
+    $idd = (int)$_GET['sidd'];
 
     $qryy= "SELECT * FROM `courier` WHERE `c_id`='$idd'";
     $run= mysqli_query($dbcon,$qryy);
